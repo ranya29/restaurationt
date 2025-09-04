@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Food - Commandez en ligne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- En-tête principal -->
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo">Delicious Food</h1>
+            <p class="tagline">Commandez vos plats préférés en toute simplicité</p>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <div class="container">
+            <section class="auth-section">
+                <div class="auth-forms-container">
+                    <!-- Formulaire de connexion -->
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                            <span class="error-message" id="login-email-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Mot de passe</label>
+                            <input type="password" id="login-password" required>
+                            <span class="error-message" id="login-password-error"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Se connecter</button>
+                    </form>
+            
+                    <!-- Formulaire d'inscription -->
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" required>
+                            <span class="error-message" id="register-email-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Mot de passe (min. 6 caractères)</label>
+                            <input type="password" id="register-password" required minlength="6">
+                            <span class="error-message" id="register-password-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">Confirmer le mot de passe</label>
+                            <input type="password" id="register-confirm-password" required>
+                            <span class="error-message" id="register-confirm-password-error"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Créer un compte</button>
+                    </form>
+                </div>
+            </section>
+            
+
+            <!-- Section de commande -->
+            <section class="order-section">
+                <h2 class="section-title">Passer votre commande</h2>
+                
+                <form id="order-form">
+                    <!-- Informations client -->
+                    <fieldset class="form-fieldset">
+                        <legend>Informations personnelles</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nom">Nom</label>
+                                <input type="text" id="nom" required>
+                                <span class="error-message" id="nom-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Prénom</label>
+                                <input type="text" id="prenom" required>
+                                <span class="error-message" id="prenom-error"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="telephone">Téléphone</label>
+                            <input type="tel" id="telephone" required pattern="[0-9]{10}">
+                            <span class="error-message" id="telephone-error"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Adresse de livraison -->
+                    <fieldset class="form-fieldset">
+                        <legend>Adresse de livraison</legend>
+                        <div class="form-group">
+                            <label for="adresse">Adresse complète</label>
+                            <textarea id="adresse" rows="3" required></textarea>
+                            <span class="error-message" id="adresse-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="localisation">Point de repère (optionnel)</label>
+                            <input type="text" id="localisation" placeholder="Ex: Près de la poste, immeuble bleu">
+                        </div>
+                    </fieldset>
+
+                    <!-- Sélection des plats -->
+                    <!-- Sélection des plats -->
+                    <fieldset class="form-fieldset">
+                        <legend>📋 Sélectionnez votre menu</legend>
+                        <p>Faites votre choix parmi les catégories ci-dessous :</p>
+                    
+                        <div class="menu-grid">
+                    
+                            <!-- Entrées -->
+                            <div class="menu-column">
+                                <h3>🥗 Entrées</h3>
+                                <label><input type="checkbox" name="plats" value="lasal cheese"> Lasal Cheese <span>18D</span></label>
+                                <label><input type="checkbox" name="plats" value="cheese tost"> Cheese Tost <span>16D</span></label>
+                            </div>
+                    
+                            <!-- Plats principaux -->
+                            <div class="menu-column">
+                                <h3>🍽️ Plats</h3>
+                                <label><input type="checkbox" name="plats" value="bouillabaisse"> Bouillabaisse <span>45D</span></label>
+                                <label><input type="checkbox" name="plats" value="jumbo crab shrimp"> Jumbo Crab & Shrimp <span>54D</span></label>
+                                <label><input type="checkbox" name="plats" value="capo steak"> Capo Steak <span>60D</span></label>
+                                <label><input type="checkbox" name="plats" value="burger"> Burger Gourmet <span>27D</span></label>
+                                <label><input type="checkbox" name="plats" value="chiken chawarma"> Chicken Chawarma <span>20D</span></label>
+                                <label><input type="checkbox" name="plats" value="4 season pizza"> Pizza 4 Saisons <span>30D</span></label>
+                                <label><input type="checkbox" name="plats" value="cheese pizza"> Pizza au Fromage <span>25D</span></label>
+                            </div>
+                    
+                            <!-- Boissons -->
+                            <div class="menu-column">
+                                <h3>🥤 Boissons</h3>
+                                <label><input type="checkbox" name="plats" value="koktal juice"> Jus de Koktal <span>12D</span></label>
+                            </div>
+                    
+                            <!-- Desserts -->
+                            <div class="menu-column">
+                                <h3>🍰 Desserts</h3>
+                                <label><input type="checkbox" name="plats" value="tiramisu"> Tiramisu <span>14D</span></label>
+                                <label><input type="checkbox" name="plats" value="fondant chocolat"> Fondant au Chocolat <span>15D</span></label>
+                            </div>
+                    
+                        </div>
+                    </fieldset>
+                    
+                    
+
+
+                    <!-- Paiement -->
+                    <fieldset class="form-fieldset">
+                        <legend>Paiement</legend>
+                        <div class="payment-methods">
+                            <div class="payment-method">
+                                <input type="radio" id="payment-online" name="payment" value="online" checked>
+                                <label for="payment-online">
+                                    <span class="payment-icon">💳</span>
+                                    <span class="payment-label">Paiement en ligne</span>
+                                </label>
+                            </div>
+                            <div class="payment-method">
+                                <input type="radio" id="payment-onplace" name="payment" value="onplace">
+                                <label for="payment-onplace">
+                                    <span class="payment-icon">🏪</span>
+                                    <span class="payment-label">Paiement sur place</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Formulaire de carte de crédit (conditionnel) -->
+                        <div id="card-payment-form" class="card-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-number">Numéro de carte</label>
+                                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-name">Nom sur la carte</label>
+                                    <input type="text" id="card-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-expiry">Date d'expiration</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/AA" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="text" id="card-cvv" placeholder="123" required>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-submit">Passer la commande</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Confirmation de commande -->
+            <section id="confirmation" class="confirmation-section hidden">
+                <div class="confirmation-content">
+                    <h2 class="confirmation-title">Commande confirmée!</h2>
+                    <div class="confirmation-icon">✓</div>
+                    <p class="confirmation-message">Merci pour votre commande. Elle sera préparée et livrée sous peu.</p>
+                    <p class="confirmation-details">Un SMS de confirmation vous a été envoyé.</p>
+                    <button id="new-order-btn" class="btn btn-secondary">Nouvelle commande</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+});
+
+// Add active class to the navbar links when clicked
+const navLinks = document.querySelectorAll('#navbar nav ul li a');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', function () {
+    // Remove active class from all links
+    navLinks.forEach(link => link.classList.remove('active'));
+    // Add active class to the clicked link
+    this.classList.add('active');
+  });
+});
+
+// Example for form submission (you can add your actual form handling here)
+document.querySelector('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  
+  const name = document.querySelector('form input[name="name"]').value;
+  const email = document.querySelector('form input[name="email"]').value;
+  const message = document.querySelector('form textarea[name="message"]').value;
+  
+  if (name && email && message) {
+    alert('Form Submitted! Thank you for your message.');
+    // You can send the data to the server here or clear the form
+    this.reset();  // Clear the form after submission
+  } else {
+    alert('Please fill in all fields.');
+  }
+});
